@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1C1C1C;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+
+  /* Defining the text style "14 Regular" */
+  --text-ui: 14px;
+  --leading-ui: 20px;
+  --font-weight-regular: 400;
+}
+
+/* Applying font globally */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-ui);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f9fafb;
+    color: #1f2937;
+  }
+}
+
+/* ---- One-class dark mode (global invert) ---- */
+/* When <html> has class="dark", invert the whole UI */
+html.dark {
+  filter: invert(1) hue-rotate(180deg);
+  background: #0a0a0a; /* This will prevent white flash */
+}
+
+/* Re-invert media so photos/charts they don't look weird */
+html.dark img,
+html.dark video,
+html.dark canvas {
+  filter: invert(1) hue-rotate(180deg);
+}
